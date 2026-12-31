@@ -1,0 +1,47 @@
+import time
+
+class AuctionItem:
+    def _init_(self, name, base_price):
+        self.name = name
+        self.base_price = base_price
+        self.bids = {}
+
+    def place_bid(self, bidder, amount):
+        if amount > self.base_price:
+            self.bids[bidder] = amount
+            print(f"Bid placed: {bidder} -> ?{amount}")
+        else:
+            print("Bid must be higher than base price.")
+
+    def highest_bidder(self):
+        if not self.bids:
+            return None, 0
+        winner = max(self.bids, key=self.bids.get)
+        return winner, self.bids[winner]
+
+class AuctionSystem:
+    def _init_(self):
+        self.items = []
+
+    def add_item(self, name, price):
+        self.items.append(AuctionItem(name, price))
+
+    def start_auction(self):
+        for item in self.items:
+            print(f"\nAuctioning: {item.name} (Base: ?{item.base_price})")
+            for _ in range(3):  # simulate 3 bids
+                name = input("Enter bidder name: ")
+                amount = float(input("Enter bid amount: "))
+                item.place_bid(name, amount)
+
+            winner, amount = item.highest_bidder()
+            if winner:
+                print(f"Auction won by {winner} for ?{amount}")
+            else:
+                print("No valid bids received.")
+
+# Example usage
+auction = AuctionSystem()
+auction.add_item("Painting", 1000)
+auction.add_item("Antique Clock", 1500)
+auction.start_auction()
